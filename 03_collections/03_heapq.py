@@ -56,7 +56,7 @@ assert heapq.heappop(tasks) == (1, 'read')
 assert heapq.heappop(tasks) == (2, 'test')  # a tie on 2, so 'test' < 'write' decides
 
 # THE TRAP: when priorities tie and the second items can't be compared
-# (dicts, lists of different kinds, your own objects), the push crashes
+# (dicts, or objects of your own classes), a push or a later pop crashes
 try:
     h = [(1, {'name': 'a'})]
     heapq.heappush(h, (1, {'name': 'b'}))
@@ -114,6 +114,7 @@ def dijkstra(n, edges, start):
     return dist
 
 
+# One-way edges: (from, to, weight)
 edges = [(0, 1, 4), (0, 2, 1), (2, 1, 2), (1, 3, 1)]
 assert dijkstra(4, edges, 0) == [0, 3, 1, 4]  # 0 -> 2 -> 1 costs 3, cheaper than 0 -> 1 (4)
 assert dijkstra(3, [(0, 1, 5)], 0) == [0, 5, float('inf')]  # node 2 can't be reached

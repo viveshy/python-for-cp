@@ -27,8 +27,10 @@ Where PyPy is slower, or gains nothing:
 Rule of thumb:
     1. Submit with PyPy by default.
     2. Switch to CPython for heavy big-integer maths.
-    3. If PyPy still runs out of time, the algorithm is too slow. Fix the
-       complexity (02_cost_of_builtins.py), not the language.
+    3. If PyPy still runs out of time, check the complexity first
+       (02_cost_of_builtins.py). Then look for the usual Python costs: slow
+       input or output (02_input_output), deep recursion (05_recursion), and
+       work repeated inside a loop.
 
 We will cover:
 1. Which Python is running
@@ -77,6 +79,8 @@ assert len(str(2 ** 1000)) == 302  # 302 digits, exact
 # Small and medium numbers are fast on both. Numbers with thousands of digits
 # are where CPython is often faster than PyPy.
 
+# These inputs are small, so PyPy's warm-up can hide its speed here (see "Tiny
+# inputs" at the top). The gap shows on big inputs, like the later lessons' problems.
 # PRACTICE: submit each solution twice, with CPython and then PyPy, and compare the times
 # ___________________
 # - CSES 1068 Weird Algorithm: https://cses.fi/problemset/task/1068

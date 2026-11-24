@@ -89,9 +89,12 @@ assert lis_length([]) == 0
 # True as x grows, binary search finds the first True. On Python 3.10+, bisect
 # can do it with key=:
 assert bisect_left(range(100), True, key=lambda x: x * x >= 50) == 8  # the smallest x with x*x >= 50
+assert bisect_left(range(10**18), True, key=lambda t: t >= 123) == 123  # huge ranges work, up to sys.maxsize (about 9 * 10**18)
 
 
-# The same idea written by hand, which you need when the range is huge.
+# Still, learn to write it by hand: for answers that are floats, for ranges
+# past sys.maxsize, for judges older than Python 3.10, and for interviews,
+# where it is expected written out.
 # CSES 1620 sample: machines take 3, 2 and 5 seconds per product, and 7 products
 # are needed. What is the shortest total time?
 def min_time(machines, target):

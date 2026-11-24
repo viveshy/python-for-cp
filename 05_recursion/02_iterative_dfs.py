@@ -18,6 +18,7 @@ We will cover:
 3. Flood fill on a grid
 4. Tree calculations: children before parents
 5. Very deep inputs
+6. The real DFS order: finding a cycle
 """
 
 # 1. DFS WITH YOUR OWN STACK
@@ -49,7 +50,8 @@ recursive_seen = set()
 dfs_recursive(graph, 1, recursive_seen)
 assert dfs_stack(graph, 1) == recursive_seen == {1, 2, 3, 4}  # same nodes reached
 # The ORDER of visits can differ from the recursive version. When only the set
-# of nodes or a count matters, that is fine.
+# of nodes or a count matters, that is fine. When the order matters, use the
+# version in section 6.
 
 # 2. COUNTING CONNECTED COMPONENTS
 # ___________________
@@ -169,6 +171,64 @@ chain_bosses = list(range(1, n))
 answer = subordinates(n, chain_bosses)
 assert answer[0] == n - 1  # the top boss has everyone below
 assert answer[-1] == 0  # the last employee has nobody
+
+
+# 6. THE REAL DFS ORDER: FINDING A CYCLE
+# ___________________
+# dfs_stack marks nodes when it pushes them, so it doesn't walk the graph the
+# way recursion would. Some problems need the real order, where the stack holds
+# exactly the current path from the start: finding a cycle (CSES 1669 Round
+# Trip), topological order, and more. So push (node, index of the next
+# neighbour to try), and move on one neighbour at a time.
+def find_cycle(graph, n):
+    """Return a cycle as a list of nodes (first == last), or None. Undirected, nodes 1..n."""
+    state = [0] * (n + 1)  # 0 = not visited, 1 = on the current path, 2 = finished
+    parent = [0] * (n + 1)
+    for start in range(1, n + 1):
+        if state[start]:
+            continue
+        state[start] = 1
+        stack = [(start, 0)]
+        while stack:
+            node, i = stack[-1]
+            if i == len(graph[node]):  # every neighbour tried: leave the path
+                state[node] = 2
+                stack.pop()
+                continue
+            stack[-1] = (node, i + 1)
+            nxt = graph[node][i]
+            if nxt == parent[node]:
+                continue  # straight back along the same edge is not a cycle
+            if state[nxt] == 1:  # nxt is on the current path: we went round a loop
+                cycle = [nxt]
+                v = node
+                while v != nxt:
+                    cycle.append(v)
+                    v = parent[v]
+                cycle.append(nxt)
+                return cycle
+            if state[nxt] == 0:
+                state[nxt] = 1
+                parent[nxt] = node
+                stack.append((nxt, 0))
+    return None
+
+
+def build_graph(n, edges):
+    graph = [[] for _ in range(n + 1)]
+    for u, v in edges:
+        graph[u].append(v)
+        graph[v].append(u)
+    return graph
+
+
+triangle = build_graph(3, [(1, 2), (2, 3), (3, 1)])
+assert find_cycle(triangle, 3) == [1, 3, 2, 1]
+assert find_cycle(build_graph(4, [(1, 2), (1, 3), (3, 4)]), 4) is None  # a tree has no cycle
+
+# A cycle through all 100 000 nodes, still with no recursion
+ring = build_graph(n, [(i, i + 1) for i in range(1, n)] + [(n, 1)])
+assert len(find_cycle(ring, n)) == n + 1
 
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________

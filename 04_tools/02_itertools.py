@@ -67,7 +67,8 @@ assert list(chain.from_iterable([[1, 2], [3], []])) == [1, 2, 3]  # flatten one 
 # 5. BRUTE FORCE WITH PRODUCT: SPLITTING INTO TWO GROUPS
 # ___________________
 # CSES 1623 sample: split apples weighing 3, 2, 7, 4, 1 into two groups whose
-# totals are as close as possible. With n <= 20, trying all 2**n splits is fine.
+# totals are as close as possible. With n <= 20 there are at most 2**20 (about a
+# million) splits, so trying them all works.
 weights = [3, 2, 7, 4, 1]
 total = sum(weights)
 best = total
@@ -75,6 +76,14 @@ for choice in product([0, 1], repeat=len(weights)):  # 1 means "in the first gro
     first = sum(w for w, c in zip(weights, choice) if c)
     best = min(best, abs(total - 2 * first))
 assert best == 1  # for example 3 + 2 + 4 = 9 against 7 + 1 = 8
+
+# product is the clearest way to write it, but at n = 20 it is too slow on
+# CPython. Faster: build every subset sum by doubling a list, once per apple.
+sums = [0]
+for w in weights:
+    sums += [s + w for s in sums]  # every old sum, without and with this apple
+assert len(sums) == 2 ** len(weights)
+assert min(abs(total - 2 * s) for s in sums) == 1
 
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________

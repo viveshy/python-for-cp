@@ -14,7 +14,11 @@ slow (exponential) recursions into fast ones, and it is the easiest way into DP.
 Two limits to know:
     - The arguments must be hashable: ints, strings, tuples. Not lists.
     - It is still recursion, so deep calls hit the recursion limit
-      (05_recursion). For big n, fill a table bottom-up instead.
+      (05_recursion). And on some CPython versions, including 3.12 (your
+      python3), an @lru_cache function stops at a few thousand levels however
+      high you set the limit, because the cache is written in C. For deep
+      recursion, keep the answers in a dict yourself (section 4), or fill a
+      table bottom-up.
 
 We will cover:
 1. lru_cache
@@ -100,6 +104,19 @@ except RecursionError:
     finished = False
 assert finished is False  # 5000 nested calls, over the limit of about 1000
 
+# A dict memo does the same job as lru_cache with no C code in between, so the
+# 05_recursion tricks (a raised limit, a bigger thread stack) can take it deep.
+memo = {0: 0, 1: 1}
+
+
+def fib_memo(n):
+    if n not in memo:
+        memo[n] = fib_memo(n - 1) + fib_memo(n - 2)
+    return memo[n]
+
+
+assert fib_memo(80) == fib(80)
+
 
 # Bottom-up: start from the smallest answers and fill a table upwards.
 # There is no recursion, so there is no limit.
@@ -141,7 +158,8 @@ def dice_ways(n):
 assert dice_ways(3) == 4  # 1+1+1, 1+2, 2+1, 3
 
 
-# CSES 1634: the fewest coins that add up to target
+# CSES 1634: the fewest coins that add up to target. (At CSES's full size this
+# is 10**8 steps, too slow for Python, so it isn't in the practice list.)
 def min_coins(coins, target):
     INF = float('inf')
     dp = [0] + [INF] * target
@@ -158,7 +176,7 @@ assert min_coins([2], 3) == -1  # impossible
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1633 Dice Combinations: https://cses.fi/problemset/task/1633
-# - CSES 1634 Minimizing Coins: https://cses.fi/problemset/task/1634
+# - CSES 1638 Grid Paths I: https://cses.fi/problemset/task/1638
 # - CSES 1637 Removing Digits: https://cses.fi/problemset/task/1637
 # - LeetCode 70 Climbing Stairs: https://leetcode.com/problems/climbing-stairs/
 

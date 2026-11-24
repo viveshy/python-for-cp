@@ -75,6 +75,6 @@ To try PyPy on your own machine, download PyPy 3.10 or newer from pypy.org.
 
 ### 05 Recursion
 - [ ] [Recursion limit](05_recursion/01_recursion_limit.py): `RecursionError`, a bigger thread stack, the generator trick
-- [ ] [DFS with your own stack](05_recursion/02_iterative_dfs.py): components, flood fill, tree sizes, very deep inputs
+- [ ] [DFS with your own stack](05_recursion/02_iterative_dfs.py): components, flood fill, tree sizes, very deep inputs, finding a cycle
 
 More topics will be added as new numbered folders.

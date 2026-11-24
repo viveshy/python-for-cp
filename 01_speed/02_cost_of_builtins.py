@@ -12,8 +12,9 @@ What common operations cost (n = the size of the list, string, set or dict):
 
     Operation                            Cost
     len(x)                               O(1)
-    a[i], a[i] = v, a.append(v)          O(1)
-    a.pop()  (from the end)              O(1)
+    a[i], a[i] = v                       O(1)
+    a.append(v), a.pop()  (at the end)   O(1)  on average: now and then the list
+                                               moves to bigger storage
     a.pop(0), a.insert(0, v)             O(n)  every other item shifts; use a deque
     v in a_list, a.index(v), a.count(v)  O(n)  looks at every item
     v in a_set, v in a_dict, d[key]      O(1)  on average

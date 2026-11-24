@@ -7,6 +7,8 @@ a big share of the time limit. These are the fast ways to read.
     sys.stdin.buffer.read().split()   read everything at once, fastest
 
 The one thing to remember: readline() KEEPS the '\n' at the end of each line.
+(The last line may have none, so remove it with strip() or rstrip('\n'), never
+by cutting off the last character with [:-1].)
 
 So this lesson runs without you typing, it fakes stdin with a few bytes of sample
 input and puts the real stdin back afterwards. Your own solutions never do that.
@@ -57,6 +59,15 @@ assert input().strip() == 'hello'
 line = input()
 assert line.rstrip('\n') == '  ab '
 assert line.strip() == 'ab'  # the spaces are gone too
+sys.stdin = sys.__stdin__
+
+# The last line of the input may have no '\n'. Cutting off the last character
+# with [:-1] would then remove a real letter.
+fake_stdin('abc')
+last = sys.stdin.readline()
+assert last == 'abc'  # no newline at all
+assert last[:-1] == 'ab'  # wrong: the c is gone
+assert last.rstrip('\n') == 'abc'  # right, with or without a newline
 sys.stdin = sys.__stdin__
 
 # 3. READING EVERYTHING AT ONCE

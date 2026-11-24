@@ -93,7 +93,7 @@ assert window_max(a, 3) == [max(a[i:i + 3]) for i in range(len(a) - 2)]  # the s
 # ___________________
 # - CSES 1667 Message Route: https://cses.fi/problemset/task/1667
 # - CSES 1193 Labyrinth: https://cses.fi/problemset/task/1193
-# - CSES 3221 Sliding Window Minimum: https://cses.fi/problemset/task/3221
+# - CSES 1644 Maximum Subarray Sum II: https://cses.fi/problemset/task/1644
 # - LeetCode 239 Sliding Window Maximum: https://leetcode.com/problems/sliding-window-maximum/
 
 print('All checks passed.')

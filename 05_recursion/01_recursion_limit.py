@@ -16,6 +16,10 @@ Ways around it, from simplest to safest:
     3. The generator trick            deep recursion that also works well on PyPy
     4. No recursion at all: your own stack (02_iterative_dfs.py)
 
+On some CPython versions, including 3.12 (your python3), tricks 1 and 2 don't
+help a function wrapped in @lru_cache: it stops at a few thousand levels anyway.
+Use a dict as the memo instead (04_tools/03_memoization.py).
+
 We will cover:
 1. The limit and RecursionError
 2. Raising the limit
@@ -120,6 +124,25 @@ def depth_gen(n):
 assert depth_gen(3) == 3
 assert depth_gen(10**5) == 10**5  # 100 000 levels deep...
 assert sys.getrecursionlimit() == old_limit  # ...and the limit was never raised
+
+# Every path through the function must end in a yield. A function that returns
+# nothing (it only fills a list, say) must end with a bare `yield`; without it,
+# the call crashes with StopIteration.
+# Subtree sizes for the tree 1 -> 2, 3 and 2 -> 4 and 3 -> 5:
+children = [[], [2, 3], [4], [5], [], []]
+size = [1] * 6  # each node counts itself
+
+
+@bootstrap
+def fill_sizes(node):
+    for child in children[node]:
+        yield fill_sizes(child)  # works like: fill_sizes(child)
+        size[node] += size[child]
+    yield  # the bare yield: the end of a function that returns nothing
+
+
+fill_sizes(1)
+assert size[1:] == [5, 2, 2, 1, 1]
 
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________

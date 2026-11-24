@@ -105,7 +105,6 @@ assert sum(row.count('e') for row in grid) == 1
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1755 Palindrome Reorder: https://cses.fi/problemset/task/1755
-# - CSES 1753 String Matching: https://cses.fi/problemset/task/1753
 # - Codeforces 112A Petya and Strings: https://codeforces.com/problemset/problem/112/A
 # - Codeforces 281A Word Capitalization: https://codeforces.com/problemset/problem/281/A
 

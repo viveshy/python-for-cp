@@ -45,7 +45,11 @@ assert (-3) % MOD == MOD - 3
 # 2. FAST POWERS AND INVERSES
 # ___________________
 assert pow(2, 10, 1000) == 24  # 1024 % 1000
-assert pow(2, 10**18, MOD) == pow(2, 10**18 % (MOD - 1), MOD)  # Fermat: exponents work modulo MOD - 1
+# Fermat: when a % MOD != 0, the exponent can be taken modulo MOD - 1
+assert pow(2, 10**18, MOD) == pow(2, 10**18 % (MOD - 1), MOD)
+# The condition matters: for a multiple of MOD, reducing gives the wrong answer
+assert pow(0, MOD - 1, MOD) == 0
+assert pow(0, (MOD - 1) % (MOD - 1), MOD) == 1  # wrong: the reduced exponent became 0
 
 assert pow(3, -1, 7) == 5  # 3 * 5 = 15 = 2 * 7 + 1
 assert 3 * pow(3, -1, 7) % 7 == 1
@@ -55,7 +59,8 @@ assert inv2 == pow(2, MOD - 2, MOD)  # Fermat's little theorem gives the same in
 assert 2 * inv2 % MOD == 1
 assert 10 * inv2 % MOD == 5  # dividing modulo a prime = multiplying by the inverse
 
-# CSES 1712 asks for a**(b**c) modulo a prime: reduce the exponent modulo MOD - 1 first
+# CSES 1712 asks for a**(b**c) modulo a prime: reduce the exponent modulo MOD - 1
+# first (fine when a % MOD != 0; a multiple of MOD to a positive power is just 0)
 assert pow(3, pow(7, 2, MOD - 1), MOD) == pow(3, 49, MOD)
 
 # 3. GCD, LCM, AND DIVIDING WITH ROUNDING UP
@@ -98,7 +103,7 @@ assert not is_square(10**18 - 1)
 assert math.comb(5, 2) == 10  # exact, but slow for many queries with big n
 
 # For many queries, compute factorials and their inverses once. Then each
-# n choose k is three multiplications.
+# n choose k takes two multiplications.
 N = 1000
 fact = [1] * (N + 1)
 for i in range(1, N + 1):
