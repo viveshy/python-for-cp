@@ -1,16 +1,20 @@
 """
-The safest way around the recursion limit is not to recurse at all: keep your
-own stack (a list) of what to visit next. It works the same on CPython and PyPy,
-at any depth.
+DFS (depth-first search) goes as deep as it can along one path, then backs up
+to try the next. The safest way round the recursion limit is not to recurse at
+all: keep your own stack (a list) of what to visit next. It works the same on
+CPython and PyPy, at any depth.
 
-    stack = [start]
-    while stack:
-        node = stack.pop()
-        ...
-        stack.append(next_node)
+    ┌────────────────────────────────────┬───────────────────────────┐
+    │ Way                                │ Order of visits           │
+    ├────────────────────────────────────┼───────────────────────────┤
+    │ recursion (about 1000 levels deep) │ the real DFS order        │
+    │ a stack, marking nodes when pushed │ can differ from recursion │
+    │ a stack of (node, next neighbour)  │ the real DFS order        │
+    └────────────────────────────────────┴───────────────────────────┘
 
-Use it for DFS on graphs and grids, and for tree calculations (subtree sizes,
-depths) that would otherwise need deep recursion.
+Why it matters: DFS on graphs and grids, and tree calculations (subtree sizes,
+depths), meet inputs that are 10**5 levels deep. A stack of your own handles
+any depth.
 
 We will cover:
 1. DFS with your own stack
@@ -21,18 +25,20 @@ We will cover:
 6. The real DFS order: finding a cycle
 """
 
-# 1. DFS WITH YOUR OWN STACK
-# ___________________
-# Graph edges: 1-2, 1-3, 2-4, 3-4, 5-6
-graph = {1: [2, 3], 2: [1, 4], 3: [1, 4], 4: [2, 3], 5: [6], 6: [5]}
 
+# ┌────────────────────────────────────────────────────────────┐
+# │ 1. DFS WITH YOUR OWN STACK                                 │
+# └────────────────────────────────────────────────────────────┘
+# Recursion visits a node, then calls itself on each neighbour. With a stack:
+# pop a node, then push its neighbours. Graph edges: 1-2, 1-3, 2-4, 3-4, 5-6.
+
+graph = {1: [2, 3], 2: [1, 4], 3: [1, 4], 4: [2, 3], 5: [6], 6: [5]}
 
 def dfs_recursive(graph, node, seen):
     seen.add(node)
     for nxt in graph[node]:
         if nxt not in seen:
             dfs_recursive(graph, nxt, seen)
-
 
 def dfs_stack(graph, start):
     seen = {start}
@@ -45,16 +51,23 @@ def dfs_stack(graph, start):
                 stack.append(nxt)
     return seen
 
+# Both reach the same nodes:
 
 recursive_seen = set()
 dfs_recursive(graph, 1, recursive_seen)
-assert dfs_stack(graph, 1) == recursive_seen == {1, 2, 3, 4}  # same nodes reached
+assert dfs_stack(graph, 1) == recursive_seen == {1, 2, 3, 4}
+
 # The ORDER of visits can differ from the recursive version. When only the set
 # of nodes or a count matters, that is fine. When the order matters, use the
 # version in section 6.
 
-# 2. COUNTING CONNECTED COMPONENTS
-# ___________________
+
+# ┌────────────────────────────────────────────────────────────┐
+# │ 2. COUNTING CONNECTED COMPONENTS                           │
+# └────────────────────────────────────────────────────────────┘
+# A connected component is a group of nodes joined by paths. Start a DFS from
+# every node nobody has reached yet: each start is a new component.
+
 def count_components(n, edges):
     graph = [[] for _ in range(n + 1)]  # nodes 1..n; index 0 unused
     for u, v in edges:
@@ -76,14 +89,17 @@ def count_components(n, edges):
                     stack.append(nxt)
     return components
 
-
 assert count_components(6, [(1, 2), (1, 3), (2, 4), (5, 6)]) == 2
 assert count_components(3, []) == 3  # no edges: every node alone
-# CSES 1666 Building Roads: the number of roads needed is components - 1
 
-# 3. FLOOD FILL ON A GRID
-# ___________________
-# The CSES 1192 sample: '.' is floor, '#' is wall. How many rooms?
+
+# ┌────────────────────────────────────────────────────────────┐
+# │ 3. FLOOD FILL ON A GRID                                    │
+# └────────────────────────────────────────────────────────────┘
+# Flood fill: from each floor cell nobody has reached yet, visit every floor
+# cell joined to it. The CSES 1192 sample: '.' is floor, '#' is wall. How many
+# rooms?
+
 grid = [
     '########',
     '#..#...#',
@@ -91,7 +107,6 @@ grid = [
     '#..#...#',
     '########',
 ]
-
 
 def count_rooms(grid):
     rows, cols = len(grid), len(grid[0])
@@ -107,22 +122,25 @@ def count_rooms(grid):
             while stack:
                 y, x = stack.pop()
                 for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
-                    if 0 <= ny < rows and 0 <= nx < cols and grid[ny][nx] == '.' and not seen[ny][nx]:
+                    if (0 <= ny < rows and 0 <= nx < cols
+                            and grid[ny][nx] == '.' and not seen[ny][nx]):
                         seen[ny][nx] = True
                         stack.append((ny, nx))
     return rooms
 
-
 assert count_rooms(grid) == 3
 
 
-# 4. TREE CALCULATIONS: CHILDREN BEFORE PARENTS
-# ___________________
+# ┌────────────────────────────────────────────────────────────┐
+# │ 4. TREE CALCULATIONS: CHILDREN BEFORE PARENTS              │
+# └────────────────────────────────────────────────────────────┘
+# Recursion would add up the children's answers. Without recursion: list the
+# nodes so parents come before children, then walk that list backwards.
+
 # The CSES 1674 sample: employees 1..5, and employee 1 is the top boss. The
 # bosses of employees 2, 3, 4, 5 are 1, 1, 2, 3. How many people are below each
 # employee, directly or not?
-# Recursion would add up the children's answers. Without recursion: list the
-# nodes so parents come before children, then walk that list backwards.
+
 def subordinates(n, bosses):
     children = [[] for _ in range(n + 1)]
     for employee, boss in enumerate(bosses, start=2):
@@ -141,12 +159,14 @@ def subordinates(n, bosses):
             size[node] += size[child]
     return [size[i] - 1 for i in range(1, n + 1)]
 
-
 assert subordinates(5, [1, 1, 2, 3]) == [4, 1, 1, 0, 0]
 
-# 5. VERY DEEP INPUTS
-# ___________________
-# A path 1 - 2 - 3 - ... - 100 000: recursion would need 100 000 levels
+
+# ┌────────────────────────────────────────────────────────────┐
+# │ 5. VERY DEEP INPUTS                                        │
+# └────────────────────────────────────────────────────────────┘
+# A path 1 - 2 - 3 - ... - 100 000: recursion would need 100 000 levels.
+
 n = 10**5
 path = [[] for _ in range(n + 1)]
 for i in range(1, n):
@@ -166,23 +186,30 @@ while stack:
             stack.append(nxt)
 assert visited == n  # every node, and no RecursionError
 
-# A tree that is one long chain: employee e's boss is e - 1
+# A tree that is one long chain: employee e's boss is e - 1.
+
 chain_bosses = list(range(1, n))
 answer = subordinates(n, chain_bosses)
 assert answer[0] == n - 1  # the top boss has everyone below
 assert answer[-1] == 0  # the last employee has nobody
 
 
-# 6. THE REAL DFS ORDER: FINDING A CYCLE
-# ___________________
+# ┌────────────────────────────────────────────────────────────┐
+# │ 6. THE REAL DFS ORDER: FINDING A CYCLE                     │
+# └────────────────────────────────────────────────────────────┘
 # dfs_stack marks nodes when it pushes them, so it doesn't walk the graph the
 # way recursion would. Some problems need the real order, where the stack holds
 # exactly the current path from the start: finding a cycle (CSES 1669 Round
 # Trip), topological order, and more. So push (node, index of the next
 # neighbour to try), and move on one neighbour at a time.
+
 def find_cycle(graph, n):
-    """Return a cycle as a list of nodes (first == last), or None. Undirected, nodes 1..n."""
-    state = [0] * (n + 1)  # 0 = not visited, 1 = on the current path, 2 = finished
+    """Return a cycle as a list of nodes (first == last), or None.
+
+    The graph is undirected, with nodes 1..n.
+    """
+    # state: 0 = not visited, 1 = on the current path, 2 = finished
+    state = [0] * (n + 1)
     parent = [0] * (n + 1)
     for start in range(1, n + 1):
         if state[start]:
@@ -199,7 +226,7 @@ def find_cycle(graph, n):
             nxt = graph[node][i]
             if nxt == parent[node]:
                 continue  # straight back along the same edge is not a cycle
-            if state[nxt] == 1:  # nxt is on the current path: we went round a loop
+            if state[nxt] == 1:  # nxt is on the current path: a cycle
                 cycle = [nxt]
                 v = node
                 while v != nxt:
@@ -213,7 +240,6 @@ def find_cycle(graph, n):
                 stack.append((nxt, 0))
     return None
 
-
 def build_graph(n, edges):
     graph = [[] for _ in range(n + 1)]
     for u, v in edges:
@@ -221,34 +247,17 @@ def build_graph(n, edges):
         graph[v].append(u)
     return graph
 
-
 triangle = build_graph(3, [(1, 2), (2, 3), (3, 1)])
 assert find_cycle(triangle, 3) == [1, 3, 2, 1]
-assert find_cycle(build_graph(4, [(1, 2), (1, 3), (3, 4)]), 4) is None  # a tree has no cycle
 
-# A cycle through all 100 000 nodes, still with no recursion
+# A tree has no cycle:
+
+assert find_cycle(build_graph(4, [(1, 2), (1, 3), (3, 4)]), 4) is None
+
+# A cycle through all 100 000 nodes, still with no recursion:
+
 ring = build_graph(n, [(i, i + 1) for i in range(1, n)] + [(n, 1)])
 assert len(find_cycle(ring, n)) == n + 1
 
-# POINTS TO REMEMBER
-# ___________________
-# - Keep your own stack (a list) instead of recursing. It works the same on CPython
-#   and PyPy, at any depth.
-# - Mark a node as seen when you push it, so nothing is pushed twice.
-# - That DFS can visit nodes in a different order from recursion. This is fine when
-#   only the set of nodes or a count matters.
-# - When the order matters (finding a cycle, topological order), push
-#   (node, index of the next neighbour) so the stack holds exactly the current path.
-# - In an undirected graph, going straight back along the edge to the parent is not
-#   a cycle: skip it.
-# - Tree sums without recursion: list the nodes so parents come before children,
-#   then walk that list backwards.
-
-# PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
-# ___________________
-# - CSES 1192 Counting Rooms: https://cses.fi/problemset/task/1192
-# - CSES 1666 Building Roads: https://cses.fi/problemset/task/1666
-# - CSES 1668 Building Teams: https://cses.fi/problemset/task/1668
-# - CSES 1669 Round Trip: https://cses.fi/problemset/task/1669
 
 print('All checks passed.')
