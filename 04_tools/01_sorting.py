@@ -88,6 +88,20 @@ pieces = ['3', '30', '34', '5', '9']
 assert ''.join(sorted(pieces, key=cmp_to_key(compare))) == '9534330'
 assert ''.join(sorted(pieces, reverse=True)) == '9534303'  # a plain string sort gets it wrong
 
+# POINTS TO REMEMBER
+# ___________________
+# - sorted(a) returns a new list and leaves a alone. a.sort() sorts a in place and
+#   returns None.
+# - Sort by several things with a tuple key. Negate a number to put the largest
+#   first: key=lambda p: (-p[1], p[0]).
+# - Negating only works for numbers. The sort is stable, so for strings in reverse
+#   order sort twice: by the less important key first, then by the more important.
+# - Positions in order of value: sorted(range(len(a)), key=lambda i: a[i]).
+# - Coordinate compression (huge values, only a few of them):
+#   rank = {v: r for r, v in enumerate(sorted(set(values)))}
+# - When "a goes before b" depends on both together, write compare(a, b) that
+#   returns -1 (a first), 1 (b first) or 0, and sort with key=cmp_to_key(compare).
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1084 Apartments: https://cses.fi/problemset/task/1084

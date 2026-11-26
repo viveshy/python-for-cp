@@ -79,6 +79,18 @@ assert len(str(2 ** 1000)) == 302  # 302 digits, exact
 # Small and medium numbers are fast on both. Numbers with thousands of digits
 # are where CPython is often faster than PyPy.
 
+# POINTS TO REMEMBER
+# ___________________
+# - Submit with PyPy by default (on Codeforces, the 64-bit PyPy 3). Switch to
+#   CPython for heavy big-integer maths. LeetCode has CPython only.
+# - PyPy is slow at deep recursion, and at building a string with s += in a loop.
+#   Collect the pieces in a list and ''.join() them: that is fast on both.
+# - Python integers never overflow: (2**63 - 1) + 1 is exactly 2**63, past the
+#   largest 64-bit integer in C++ or Java.
+# - Tiny inputs gain little from PyPy: its JIT needs time to warm up.
+# - Still too slow on PyPy? Check the complexity first. Then look for slow input or
+#   output, deep recursion, and work repeated inside a loop.
+
 # These inputs are small, so PyPy's warm-up can hide its speed here (see "Tiny
 # inputs" at the top). The gap shows on big inputs, like the later lessons' problems.
 # PRACTICE: submit each solution twice, with CPython and then PyPy, and compare the times

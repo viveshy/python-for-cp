@@ -85,6 +85,18 @@ for w in weights:
 assert len(sums) == 2 ** len(weights)
 assert min(abs(total - 2 * s) for s in sums) == 1
 
+# POINTS TO REMEMBER
+# ___________________
+# - These tools hand out items one at a time: wrap them in list() to see them all.
+# - Brute force only works for small n: 8! = 40 320, and 2**20 is about a million.
+# - permutations of repeated items gives repeated results. set() removes them.
+# - Prefix sums: prefix = list(accumulate(a, initial=0)). The sum of a[i:j] is then
+#   prefix[j] - prefix[i], in O(1).
+# - groupby only groups equal NEIGHBOURS: sort first to group all equal items.
+#   pairwise (the neighbour pairs) needs Python 3.10 or newer.
+# - At n = 20, a loop over product is too slow on CPython. Build every subset sum
+#   by doubling a list instead.
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1622 Creating Strings: https://cses.fi/problemset/task/1622

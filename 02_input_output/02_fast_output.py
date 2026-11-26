@@ -69,6 +69,16 @@ assert buffer.getvalue() == 'hi'  # no newline added
 assert f'{2 / 3:.6f}' == '0.666667'
 assert f'{5:.2f}' == '5.00'
 
+# POINTS TO REMEMBER
+# ___________________
+# - Collect the answers in a list and print once: print('\n'.join(out)).
+#   Calling print() 2 * 10**5 times can cost more than the algorithm itself.
+# - join() accepts only strings. Turn numbers into strings first: map(str, answers).
+# - print(*a) prints a list's items with spaces between. sep= and end= change the
+#   separator and the ending.
+# - sys.stdout.write() takes only strings and adds no newline.
+# - Fixed decimal places: f'{2 / 3:.6f}' gives '0.666667'.
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1070 Permutations: https://cses.fi/problemset/task/1070

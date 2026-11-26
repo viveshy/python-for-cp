@@ -103,6 +103,18 @@ second_set = set(second)
 fast_common = [x for x in first if x in second_set]  # O(len(first))
 assert slow_common == fast_common == [3, 4]
 
+# POINTS TO REMEMBER
+# ___________________
+# - Budget: CPython does about 10**7 simple steps a second, PyPy several times more.
+#   With n = 2 * 10**5, O(n log n) is fine and O(n**2) is hopeless.
+# - v in a_list is O(n). v in a_set and d[key] are O(1) on average, so remember
+#   what you have seen in a set.
+# - a.pop(0) and a.insert(0, v) are O(n): every other item shifts. Use a deque.
+# - A slice a[i:j] is a copy. Inside a loop, move an index instead of slicing.
+# - a.sort() sorts in place and returns None. sorted(a) returns a new list.
+# - The hidden O(n) inside a loop makes it O(n**2): work out max(a) once before
+#   the loop, and turn the other list into a set before testing `in`.
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1621 Distinct Numbers: https://cses.fi/problemset/task/1621

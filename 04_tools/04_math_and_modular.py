@@ -143,6 +143,19 @@ assert trailing_zeros(100) == 24
 digits = str(math.factorial(100))
 assert len(digits) - len(digits.rstrip('0')) == 24  # counting the zeros directly agrees
 
+# POINTS TO REMEMBER
+# ___________________
+# - Take % MOD after every step: the answer is the same as at the end, and the
+#   numbers stay small and fast.
+# - In Python, % with a positive MOD is never negative (unlike C++ or Java).
+# - pow(a, b, MOD) is fast even for huge b. pow(a, -1, MOD) is the inverse, and
+#   dividing modulo a prime means multiplying by it.
+# - Reducing an exponent modulo MOD - 1 is safe only when a % MOD != 0.
+# - Round up with -(-a // b), and take square roots with math.isqrt(n).
+#   math.ceil(a / b) and math.sqrt(n) go through floats: wrong for big numbers.
+# - For many n choose k queries, build fact and inv_fact once. Each query is then
+#   two multiplications.
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1095 Exponentiation: https://cses.fi/problemset/task/1095

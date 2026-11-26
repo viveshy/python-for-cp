@@ -119,6 +119,20 @@ edges = [(0, 1, 4), (0, 2, 1), (2, 1, 2), (1, 3, 1)]
 assert dijkstra(4, edges, 0) == [0, 3, 1, 4]  # 0 -> 2 -> 1 costs 3, cheaper than 0 -> 1 (4)
 assert dijkstra(3, [(0, 1, 5)], 0) == [0, 5, float('inf')]  # node 2 can't be reached
 
+# POINTS TO REMEMBER
+# ___________________
+# - heapq is a MIN-heap: heappop() returns the smallest, and h[0] looks at it.
+#   For the largest, push -x and negate what comes out.
+# - heapify(a) is O(n); heappush and heappop are O(log n). The list is not sorted:
+#   only h[0] is sure to be the smallest.
+# - Tuples compare item by item, so (priority, item) comes out by priority. On a tie,
+#   if the items can't be compared (dicts, objects of your own classes), a push or
+#   pop raises TypeError. Put a unique counter in between: (priority, i, item).
+# - k-th largest: push each item and pop whenever the heap holds more than k.
+#   Then h[0] is the k-th largest.
+# - Dijkstra (no negative weights): when a popped distance is bigger than dist[u],
+#   skip it. It is an old entry.
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1164 Room Allocation: https://cses.fi/problemset/task/1164

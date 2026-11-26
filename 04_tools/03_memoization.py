@@ -173,6 +173,20 @@ def min_coins(coins, target):
 assert min_coins([1, 2, 5], 11) == 3  # 5 + 5 + 1
 assert min_coins([2], 3) == -1  # impossible
 
+# POINTS TO REMEMBER
+# ___________________
+# - @lru_cache(maxsize=None) remembers every answer. On 3.9+, @functools.cache
+#   means the same.
+# - The arguments must be hashable: pass a tuple, not a list (a list raises
+#   TypeError).
+# - The cache looks only at the arguments. If the function reads data that changes
+#   between test cases, call f.cache_clear() first, or old answers come back wrong.
+# - It is still recursion, so the limit of about 1000 applies. On 3.12 (your
+#   python3) an @lru_cache function stops at a few thousand levels however high
+#   you set the limit. For deep recursion use a dict memo or a bottom-up table.
+# - A bottom-up table has no recursion, so it has no limit.
+# - Take % MOD (10**9 + 7) at every step to keep the numbers small.
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1633 Dice Combinations: https://cses.fi/problemset/task/1633

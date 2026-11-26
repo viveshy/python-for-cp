@@ -89,6 +89,20 @@ a = [1, 3, -1, -3, 5, 3, 6, 7]
 assert window_max(a, 3) == [3, 3, 5, 5, 6, 7]
 assert window_max(a, 3) == [max(a[i:i + 3]) for i in range(len(a) - 2)]  # the slow O(n * k) way agrees
 
+# POINTS TO REMEMBER
+# ___________________
+# - A deque adds and removes at both ends in O(1): append, appendleft, pop, popleft.
+#   A list's pop(0) and insert(0, x) shift every item, so they are O(n).
+# - d[i] in the middle is O(n). d[0] and d[-1] look at the ends without removing.
+# - BFS: popleft() takes the oldest node first, which makes it breadth-first. It
+#   finds the fewest steps when every step costs the same. An empty deque is falsy,
+#   so loop with `while queue:`.
+# - deque(items, maxlen=k) keeps only the newest k. d.rotate(1) moves the last item
+#   to the front.
+# - Sliding window maximum in O(n): keep indices whose values decrease from front to
+#   back. Pop smaller values off the back, and pop the front once it slides out of
+#   the window. The front is then the window's maximum.
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1667 Message Route: https://cses.fi/problemset/task/1667

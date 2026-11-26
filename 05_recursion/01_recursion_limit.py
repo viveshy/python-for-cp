@@ -144,6 +144,23 @@ def fill_sizes(node):
 fill_sizes(1)
 assert size[1:] == [5, 2, 2, 1, 1]
 
+# POINTS TO REMEMBER
+# ___________________
+# - CPython stops at 1000 levels by default with RecursionError. A contest tree can
+#   be a line of 2 * 10**5 nodes.
+# - sys.setrecursionlimit is fine up to a few thousand levels. Raising it a lot can
+#   crash the program instead: the judge shows "Runtime Error" with no message.
+# - For deep recursion on CPython, end the solution with:
+#     sys.setrecursionlimit(10**6)
+#     threading.stack_size(1 << 27)
+#     threading.Thread(target=main).start()
+# - On 3.12 (your python3), neither of those helps an @lru_cache function: it stops
+#   at a few thousand levels anyway. Use a dict as the memo.
+# - The bootstrap trick also works well on PyPy: write `yield f(x)` for a call and
+#   `yield v` for `return v`. It never raises the limit.
+# - With bootstrap, every path must end in a yield. A function that returns nothing
+#   ends with a bare `yield`, or it crashes with StopIteration.
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1674 Subordinates: https://cses.fi/problemset/task/1674

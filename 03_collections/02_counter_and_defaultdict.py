@@ -90,6 +90,19 @@ a = [3, -1, 2, 1, -2, 4]
 slow = sum(1 for i in range(len(a)) for j in range(i + 1, len(a) + 1) if sum(a[i:j]) == 3)
 assert count_subarrays(a, 3) == slow
 
+# POINTS TO REMEMBER
+# ___________________
+# - Counter(items) counts each item. A missing item reads as 0, and reading it
+#   doesn't add it.
+# - Equal Counters mean anagrams. Subtracting drops counts that fall to 0 or below,
+#   so an empty result means nothing is missing.
+# - defaultdict(int) for counting, defaultdict(list) for grouping (adjacency lists).
+# - THE TRAP: just reading a missing key of a defaultdict adds it. To only look,
+#   use `in` or .get().
+# - Subarrays that sum to k, in O(n): start with seen = Counter({0: 1}). For each
+#   prefix sum p, add seen[p - k] to the total, then count p. Negative numbers are
+#   fine.
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1661 Subarray Sums II: https://cses.fi/problemset/task/1661

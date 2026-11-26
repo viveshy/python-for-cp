@@ -113,6 +113,26 @@ def min_time(machines, target):
 
 assert min_time([3, 2, 5], 7) == 8  # in 8 seconds: 2 + 4 + 1 = 7 products
 
+# POINTS TO REMEMBER
+# ___________________
+# - bisect only works on a SORTED list. Each search is O(log n):
+#     Question                  Code
+#     how many items are <= x   bisect_right(a, x)
+#     how many items are >= x   len(a) - bisect_left(a, x)
+#     how many in lo..hi        bisect_right(a, hi) - bisect_left(a, lo)
+#     first item >= x           a[bisect_left(a, x)]
+#     last item <= x            a[bisect_right(a, x) - 1]
+# - Check the index before using it. bisect_left can return len(a), and
+#   bisect_right(a, x) - 1 can be -1, where a[-1] would wrongly give the last item.
+# - insort(a, x) keeps a sorted, but it is O(n) overall: inserting shifts items.
+# - LIS length in O(n log n): bisect_left on tails keeps it strictly increasing.
+#   bisect_right instead allows equal neighbours.
+# - Binary search on the answer: on Python 3.10+, bisect_left(range(...), True,
+#   key=...) finds the first x that works, for ranges up to sys.maxsize.
+#   Know the loop by hand too: while lo < hi, take mid = (lo + hi) // 2, then set
+#   hi = mid if mid works, else lo = mid + 1. You need it for floats, ranges past
+#   sys.maxsize, judges older than Python 3.10, and interviews.
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1073 Towers: https://cses.fi/problemset/task/1073

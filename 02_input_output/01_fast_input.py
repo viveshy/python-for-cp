@@ -108,6 +108,18 @@ grid[0][1] = '#'
 assert grid[0] == ['#', '#', '#']
 sys.stdin = sys.__stdin__
 
+# POINTS TO REMEMBER
+# ___________________
+# - Start with input = sys.stdin.readline. It KEEPS the '\n' at the end of a line,
+#   and returns '' at the end of the input.
+# - int() and split() ignore the '\n', but strings don't: 'hello\n' != 'hello'.
+#   Use strip(), or rstrip('\n') when the spaces at the ends matter.
+# - Never remove the '\n' with [:-1]. The last line may have none, and then a real
+#   letter goes.
+# - sys.stdin.buffer.read().split() reads every word at once, as bytes. int()
+#   accepts bytes. Walk the words with it = iter(data) and int(next(it)).
+# - Grid rows are strings, which can't be changed. Make each row a list to edit it.
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1083 Missing Number: https://cses.fi/problemset/task/1083

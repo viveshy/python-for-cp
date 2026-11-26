@@ -230,6 +230,20 @@ assert find_cycle(build_graph(4, [(1, 2), (1, 3), (3, 4)]), 4) is None  # a tree
 ring = build_graph(n, [(i, i + 1) for i in range(1, n)] + [(n, 1)])
 assert len(find_cycle(ring, n)) == n + 1
 
+# POINTS TO REMEMBER
+# ___________________
+# - Keep your own stack (a list) instead of recursing. It works the same on CPython
+#   and PyPy, at any depth.
+# - Mark a node as seen when you push it, so nothing is pushed twice.
+# - That DFS can visit nodes in a different order from recursion. This is fine when
+#   only the set of nodes or a count matters.
+# - When the order matters (finding a cycle, topological order), push
+#   (node, index of the next neighbour) so the stack holds exactly the current path.
+# - In an undirected graph, going straight back along the edge to the parent is not
+#   a cycle: skip it.
+# - Tree sums without recursion: list the nodes so parents come before children,
+#   then walk that list backwards.
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1192 Counting Rooms: https://cses.fi/problemset/task/1192

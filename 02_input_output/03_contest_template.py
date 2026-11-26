@@ -60,6 +60,17 @@ broken = run(TEMPLATE, '1\n')
 assert broken.returncode != 0
 assert 'ValueError' in broken.stderr
 
+# POINTS TO REMEMBER
+# ___________________
+# - Copy template.py at the start of every problem.
+# - solve() handles ONE test case and returns its answer. main() reads t, collects
+#   the answers in a list and prints them once.
+# - For a single-test problem, replace the body of main() with print(solve()).
+# - Keep the code inside functions: on CPython, local names are quicker to look up
+#   than globals.
+# - If the input ends early, int(input()) gets '' and raises ValueError. A judge
+#   shows that as "Runtime Error".
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1071 Number Spiral: https://cses.fi/problemset/task/1071

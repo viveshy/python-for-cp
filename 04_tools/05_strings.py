@@ -102,6 +102,18 @@ assert [''.join(column) for column in zip(*grid)] == ['ad', 'be', 'cf']  # colum
 assert [row[::-1] for row in grid] == ['cba', 'fed']  # mirror each row
 assert sum(row.count('e') for row in grid) == 1
 
+# POINTS TO REMEMBER
+# ___________________
+# - A string can't be changed in place: s[0] = 'j' raises TypeError. Use
+#   chars = list(s), change chars, then ''.join(chars).
+# - A letter's position: ord(c) - ord('a'). Back again: chr(ord('a') + i).
+#   A list of 26 counts is often faster than a dict.
+# - s.find(t) returns -1 when t is missing. s.index(t) raises ValueError instead.
+# - s.count(t) skips overlapping matches: 'aaaa'.count('aa') is 2, not 3.
+# - Strings compare by character code, so every capital comes before every small
+#   letter ('Z' < 'a'). Sort with key=str.lower to ignore case.
+# - zip(*grid) gives the columns of a grid of strings.
+
 # PRACTICE: solve these on the judge (pick PyPy 3 where it is offered)
 # ___________________
 # - CSES 1755 Palindrome Reorder: https://cses.fi/problemset/task/1755
