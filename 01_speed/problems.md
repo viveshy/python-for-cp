@@ -2,28 +2,25 @@
 
 Practice problems for the lessons in this folder, in lesson order.
 Do a lesson first, then its problems. The tips for each lesson are in
-[summary.md](summary.md). Pick PyPy 3 where the judge offers it.
+[summary.md](summary.md).
 
-6 problems: 4 Easy, 2 Medium. All are free.
+6 problems: 1 Easy, 5 Medium. All are free.
 
-Level: LeetCode problems have LeetCode's own level. CSES has no official levels,
-so the level comes from how many people solved the problem there: Easy for
-50,000 or more, Medium for 20,000 or more, Hard for fewer. Later CSES problems
-get fewer solvers, so take it as a rough guide.
+Level: LeetCode problems have LeetCode's own level.
 
 ## 1. PyPy
 
 Lesson: [01_pypy.py](01_pypy.py)
 
-These stay on CSES, which offers both CPython and PyPy (LeetCode has only
-CPython). Submit each solution twice, once with each, and compare the
-times. The inputs are small, so PyPy's warm-up can hide its speed here.
+LeetCode runs only CPython, so it can't practise picking PyPy: try that in
+your next contest on Codeforces, CSES or AtCoder. These three practise the
+rest of the lesson: big integers (section 4) and a loop that runs many times.
 
 | Problem | Level | Hint |
 |---|---|---|
-| [CSES 1068. Weird Algorithm](https://cses.fi/problemset/task/1068) | Easy | Halve n when it is even, else make it `3 * n + 1`, until it is 1. Collect every value and print them once |
-| [CSES 1094. Increasing Array](https://cses.fi/problemset/task/1094) | Easy | Keep the largest value so far. Each smaller value must be raised to it: add up the differences. The total can pass `2**31`, which is fine in Python (section 4) |
-| [CSES 1072. Two Knights](https://cses.fi/problemset/task/1072) | Easy | For each k: all pairs of squares, `k*k * (k*k - 1) // 2`, minus the pairs that attack each other, `4 * (k - 1) * (k - 2)` |
+| [LeetCode 67. Add Binary](https://leetcode.com/problems/add-binary/) | Medium | `int(a, 2)` reads a string of 0s and 1s as a number, exactly, even with 10,000 digits (section 4). Add the two numbers, and `f'{total:b}'` writes the sum back in binary |
+| [LeetCode 1404. Number of Steps to Reduce a Number in Binary Representation to One](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/) | Medium | `n = int(s, 2)`: up to 500 binary digits, still exact (section 4). Then loop until n is 1: halve n when it is even, else add 1, and count the steps |
+| [LeetCode 1387. Sort Integers by The Power Value](https://leetcode.com/problems/sort-integers-by-the-power-value/) | Medium | The power of x is how many steps take it to 1: halve x when it is even, else make it `3 * x + 1`. Sort lo to hi with `key=lambda x: (power(x), x)` (04_tools/01_sorting.py, section 2) and return item k - 1 |
 
 ## 2. Cost of built-ins
 

@@ -2,7 +2,7 @@
 
 Practice problems for the lessons in this folder, in lesson order.
 Do a lesson first, then its problems. The tips for each lesson are in
-[summary.md](summary.md). Pick PyPy 3 where the judge offers it.
+[summary.md](summary.md).
 
 16 problems: 2 Easy, 11 Medium, 3 Hard. All are free.
 

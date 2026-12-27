@@ -2,12 +2,11 @@
 
 Practice problems for the lessons in this folder, in lesson order.
 Do a lesson first, then its problems. The tips for each lesson are in
-[summary.md](summary.md). Pick PyPy 3 where the judge offers it.
+[summary.md](summary.md).
 
 21 problems: 6 Easy, 13 Medium, 2 Hard. All are free.
 
-Level: LeetCode problems have LeetCode's own level. Codeforces levels come from
-the problem's rating: Easy up to 1200, Medium up to 1900, Hard above.
+Level: LeetCode problems have LeetCode's own level.
 
 ## 1. Sorting
 
@@ -62,5 +61,5 @@ Lesson: [05_strings.py](05_strings.py)
 | Problem | Level | Hint |
 |---|---|---|
 | [LeetCode 409. Longest Palindrome](https://leetcode.com/problems/longest-palindrome/) | Easy | Count the letters: capital and small letters are different. Every pair of equal letters can stand on both sides, so add `count // 2 * 2` for each letter, then 1 for the middle if any count is odd |
-| [Codeforces 112A. Petya and Strings](https://codeforces.com/problemset/problem/112/A) | Easy | Compare `s.lower()` with `t.lower()`, and print -1, 1 or 0 |
-| [Codeforces 281A. Word Capitalization](https://codeforces.com/problemset/problem/281/A) | Easy | `w[0].upper() + w[1:]`. Not `w.capitalize()`, which also makes the other letters small |
+| [LeetCode 2129. Capitalize the Title](https://leetcode.com/problems/capitalize-the-title/) | Easy | Split into words. A word of 1 or 2 letters becomes all small, any other `w[0].upper() + w[1:].lower()` (section 1). Join them back with `' '.join` |
+| [LeetCode 953. Verifying an Alien Dictionary](https://leetcode.com/problems/verifying-an-alien-dictionary/) | Easy | With `rank = {c: i for i, c in enumerate(order)}`, turn each word into the list `[rank[c] for c in w]`. Lists compare like strings, item by item, with a prefix first (section 5), so check that each list is `<=` the next |

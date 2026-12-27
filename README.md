@@ -28,10 +28,9 @@ Each folder holds its lessons and two Markdown files:
   remember, with the mistakes to avoid, and what to expect when the topic comes
   up in competitive programming (CP) and in interview problems (DSA).
 - **`problems.md`** lists problems to practise, lesson by lesson, with a link,
-  the level and a hint for each. Most are on LeetCode. LeetCode runs only
-  CPython and hands your function its input, so the problems for the PyPy
-  lesson and for reading input and printing output are on CSES and
-  Codeforces. All are free.
+  the level and a hint for each. All are free LeetCode problems. LeetCode runs
+  only CPython and hands your function its input, so for the PyPy lesson and
+  the input and output lessons they practise the parts LeetCode can check.
 
 Run one lesson:
 
@@ -53,9 +52,9 @@ The lessons need Python 3.10 or newer, the version contest judges run.
    Then change a value, run the file, and see which line stops it.
 2. **Read its part of the folder's `summary.md`:** the tips to remember, and
    what to expect in contests and interviews.
-3. **Solve its problems in the folder's `problems.md`** on the judge. The judge
+3. **Solve its problems in the folder's `problems.md`** on LeetCode. LeetCode
    tells you whether your answer is right.
-4. **On CSES and Codeforces, start every solution from
+4. **In a contest on Codeforces, CSES or AtCoder, start every solution from
    [`template.py`](template.py):** fast input, a test-case loop, and output
    printed once. On LeetCode, write only the function it asks for.
 5. **Pick the language on the judge:**
